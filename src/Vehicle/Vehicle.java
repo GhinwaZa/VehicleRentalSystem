@@ -35,11 +35,21 @@ public abstract class Vehicle {
         System.out.print("Enter Vehicle Model: ");
         this.model = scanner.next();
         System.out.print("Enter Vehicle Daily Price in SYP: ");
+
+        while (!scanner.hasNextInt()) {
+            System.out.print("That's not a number. Enter Vehicle Daily Price in SYP: ");
+            scanner.next();
+        }
         this.dailyPrice = scanner.nextInt();
         while (this.dailyPrice <= 0) {
             System.out.print("Enter a positive number: ");
+            while (!scanner.hasNextInt()) {
+                System.out.print("That's not a number. Enter a positive number: ");
+                scanner.next();
+            }
             this.dailyPrice = scanner.nextInt();
         }
+
         System.out.print("Enter the Plate Number: ");
         this.plateNumber = scanner.next();
 
@@ -49,9 +59,19 @@ public abstract class Vehicle {
     public static void addVehicle() {
         Utilities.title(prompt, "Select Vehicle Type\n");
         Utilities.listChoices(vehicleTypes);
-        int vehicleType = scanner.nextInt();
+
+        int vehicleType;
+        while (!scanner.hasNextInt()) {
+            System.out.print("That's not a number. Please enter 1, 2 or 3: ");
+            scanner.next();
+        }
+        vehicleType = scanner.nextInt();
         while (vehicleType < 1 || vehicleType > 3) {
             System.out.print("You must enter a number between 1 to 3 (inclusive): ");
+            while (!scanner.hasNextInt()) {
+                System.out.print("That's not a number. Please enter 1, 2 or 3: ");
+                scanner.next();
+            }
             vehicleType = scanner.nextInt();
         }
         Vehicle vehicle = null;

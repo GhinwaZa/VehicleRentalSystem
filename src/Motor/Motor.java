@@ -5,21 +5,27 @@ import Vehicle.Vehicle;
 public class Motor extends Vehicle {
     public int engineCapacity;
     public boolean hasSideCar;
-    // Scanner is inherted from parent (Vehicle class)
+    // Scanner is inherited from parent (Vehicle class)
 
     public Motor() {
-
         super();
         System.out.print("Enter Engine Capacity: ");
+        while (!scanner.hasNextInt()) {
+            System.out.print("That's not a number. Enter Engine Capacity: ");
+            scanner.next();
+        }
         this.engineCapacity = scanner.nextInt();
         while (this.engineCapacity <= 0) {
             System.out.print("You must enter a number larger than 0: ");
+            while (!scanner.hasNextInt()) {
+                System.out.print("That's not a number. Enter a positive number: ");
+                scanner.next();
+            }
             this.engineCapacity = scanner.nextInt();
         }
 
         System.out.print("Do you want a side car? (yes/no)");
         this.hasSideCar = Utilities.textToBool(scanner);
-
     }
 
     @Override

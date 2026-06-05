@@ -7,7 +7,7 @@ import Utilities.Utilities;
 
 public abstract class Client {
 
-    protected static Scanner scanner         = new Scanner(System.in);
+    protected static Scanner scanner= new Scanner(System.in);
 
     public int id;
     public String name;
@@ -24,7 +24,12 @@ public abstract class Client {
 
     protected Client() {
         System.out.print("Enter Client ID: ");
+        while (!scanner.hasNextInt()) {
+            System.out.print("That's not a number. Enter Client ID: ");
+            scanner.next();
+        }
         this.id = scanner.nextInt();
+
         System.out.print("Enter Client Name: ");
         this.name = scanner.next();
         System.out.print("Enter Client Address: ");
@@ -38,9 +43,19 @@ public abstract class Client {
         Utilities.title(prompt, "Select Client Type");
         System.out.println();
         Utilities.listChoices(clientTypes);
-        int clientType = scanner.nextInt();
+        int clientType;
+
+        while (!scanner.hasNextInt()) {
+            System.out.print("That's not a number. Enter 1 or 2: ");
+            scanner.next();
+        }
+        clientType = scanner.nextInt();
         while (clientType < 1 || clientType > 2) {
             System.out.print("You must enter 1 OR 2 (inclusive): ");
+            while (!scanner.hasNextInt()) {
+                System.out.print("That's not a number. Enter 1 or 2: ");
+                scanner.next();
+            }
             clientType = scanner.nextInt();
         }
 
@@ -68,6 +83,10 @@ public abstract class Client {
         if (interactive) {
             Utilities.title(prompt, "Enter Client ID: ");
             System.out.print("Enter Client ID: ");
+            while (!scanner.hasNextInt()) {
+                System.out.print("That's not a number. Enter Client ID: ");
+                scanner.next();
+            }
             id = scanner.nextInt();
         }
         for (Client client:clients) {
@@ -115,8 +134,13 @@ public abstract class Client {
             System.out.println("What would you like to edit?");
             String[] options = {"Name", "Address", "Phone Number"};
             Utilities.listChoices(options);
-            int choice = scanner.nextInt();
-            scanner.nextLine();  // Clear the buffer
+            int choice;
+            while (!scanner.hasNextInt()) {
+                System.out.print("That's not a number. Enter 1, 2 or 3: ");
+                scanner.next();
+            }
+            choice = scanner.nextInt();
+            scanner.nextLine();  // Clear buffer
 
             switch (choice) {
                 case 1:  // Name

@@ -9,22 +9,26 @@ public class Enterprise extends Client {
         super();
 
         System.out.print("Enter Commercial Record: ");
+        while (!scanner.hasNextInt()) {
+            System.out.print("That's not a number. Enter Commercial Record: ");
+            scanner.next();
+        }
         this.commercialRecord = scanner.nextInt();
         while (this.commercialRecord <= 0) {
             System.out.print("Enter a positive number: ");
+            while (!scanner.hasNextInt()) {
+                System.out.print("That's not a number. Enter a positive number: ");
+                scanner.next();
+            }
             this.commercialRecord = scanner.nextInt();
         }
-
-
     }
 
-
-    public int myType () {
-
+    public int myType() {
         return 1;
     }
 
-    public void printMyInfo () {
+    public void printMyInfo() {
         this.printInfo();
         System.out.println("Commercial Record: " + this.commercialRecord);
         if (discountAmount > 0) {
@@ -33,7 +37,4 @@ public class Enterprise extends Client {
             System.out.println("Discount Amount: No Discount");
         }
     }
-
-
 }
-

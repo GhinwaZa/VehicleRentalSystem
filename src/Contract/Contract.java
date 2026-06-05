@@ -39,14 +39,35 @@ public class Contract {
 
         int contractsCount = contracts.size();
 
+
         System.out.print("Enter Contract ID: ");
-        this.id = scanner.nextInt();
+        boolean valid = false;
+        while (!valid) {
+            if (scanner.hasNextInt()) {
+                this.id = scanner.nextInt();
+                valid = true;
+            }
+            else{
+                String wrongInput = scanner.next();
+                System.out.println("That's not a number! You entered: " + wrongInput+". Enter Contract ID: ");
+            }
+        }
+
         this.active = true;
 
         System.out.print("Enter number of rent days: ");
+
+        while (!scanner.hasNextInt()) {
+            System.out.print("That's not a number. Enter number of rent days: ");
+            scanner.next();
+        }
         this.rentDaysCount = scanner.nextInt();
         while (this.rentDaysCount < 1) {
-            System.out.print("Enter a number larger than 0: ");
+            System.out.print("Enter a positive number: ");
+            while (!scanner.hasNextInt()) {
+                System.out.print("That's not a number. Enter a positive number: ");
+                scanner.next();
+            }
             this.rentDaysCount = scanner.nextInt();
         }
 
@@ -62,15 +83,21 @@ public class Contract {
                 this.vehicle = Vehicle.findVehicle(scanner.next(), false);
             } while (this.vehicle == null);
 
-            if (this.vehicle.isAvailable == false) System.out.println("This vehicle is not available");
-        } while (this.vehicle.isAvailable == false);
+            if (!this.vehicle.isAvailable) System.out.println("This vehicle is not available");
+        } while (!this.vehicle.isAvailable);
 
         this.vehicle.rentCount += 1;
         this.vehicle.isAvailable = false;
 
         do {
+            int clientId;
             System.out.print("Enter The ID of the Client: ");
-            this.client = Client.findClient(scanner.nextInt(), false);
+            while (!scanner.hasNextInt()) {
+                System.out.print("That's not a number. Enter The ID of the Client: ");
+                scanner.next();
+            }
+            clientId = scanner.nextInt();
+            this.client = Client.findClient(clientId, false);
         } while (this.client == null);
 
         int[] vehicleType = this.vehicle.myType();
@@ -132,7 +159,8 @@ public class Contract {
                 System.out.println("Daily Rate: " + contract.vehicle.dailyPrice + " SYP x " + contract.rentDaysCount + " days");
                 System.out.println("Base Cost: " + (contract.vehicle.dailyPrice * contract.rentDaysCount) + " SYP");
                 double surcharges = contract.mainCost - (contract.vehicle.dailyPrice * contract.rentDaysCount);
-                System.out.println("Surcharges/Discounts: " + (surcharges >= 0 ? "+" : "") + surcharges + " SYP");                System.out.println("Main Cost (after adjustments): " + contract.mainCost + " SYP");
+                System.out.println("Surcharges/Discounts: " + (surcharges >= 0 ? "+" : "") + surcharges + " SYP");
+                System.out.println("Main Cost (after adjustments): " + contract.mainCost + " SYP");
                 System.out.println("Delay Days: " + contract.delayCount);
                 System.out.println("Late Penalty (10%/day): " + contract.bill + " SYP");
                 System.out.println("------------------------------------------------------");
@@ -177,7 +205,7 @@ public class Contract {
     }
 
 
-    // View Contracts For A Spcific Client (Required in two states: per client name, the client is enterprise)
+    // View Contracts For A Specific Client (Required in two states: per client name, the client is enterprise)
     public static void viewContractsPerClient(String clientName) {
         boolean found = false;
         if (clientName.isEmpty()) { // Enterprise clients
@@ -206,7 +234,7 @@ public class Contract {
     public static void viewCurrentlyRentedVehicles() {
         boolean found = false;
         for (Contract contract:contracts) {
-            if (contract.vehicle.isAvailable == false) {
+            if (!contract.vehicle.isAvailable) {
                 contract.vehicle.printMyInfo();
                 found = true;
             }
@@ -222,7 +250,7 @@ public class Contract {
         boolean found = false;
         for (Contract contract:contracts) {
             // I put [contract.vehicle.available == false] because if that was true that means the vehicle is returned an its bill have been paid
-            if (contract.bill > 0.0 && contract.vehicle.isAvailable == false) {
+            if (contract.bill > 0.0 && !contract.vehicle.isAvailable) {
                 contract.vehicle.printMyInfo();
                 found = true;
             }
@@ -278,10 +306,10 @@ public class Contract {
     }
 
 
-    public static int reportCompanyRevenue() {
-        int revenue = 0;
+    public static double reportCompanyRevenue() {
+        double revenue = 0;
         for (Contract contract:contracts) {
-            if (contract.active == false) {
+            if (!contract.active) {
                 revenue += contract.finalCost;
             }
         }
